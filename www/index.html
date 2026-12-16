@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#141326" />
+  <title>قرّار - مساعد القرارات الذكي</title>
+  <style>
+    :root {
+      --bg: #141326;
+      --card: #1F1D38;
+      --card-2: #2A274A;
+      --primary: #8A6BFF;
+      --primary-glow: rgba(138, 107, 255, 0.42);
+      --accent: #2CEAA3;
+      --warn: #FFB84D;
+      --text: #F7F7FC;
+      --muted: #9E9BC2;
+      --border: rgba(255, 255, 255, 0.09);
+      --safe-top: env(safe-area-inset-top, 24px);
+      --safe-bottom: env(safe-area-inset-bottom, 16px);
+    }
+    body.light {
+      --bg: #F3F4FA;
+      --card: #FFFFFF;
+      --card-2: #EAECEF;
+      --text: #17152B;
+      --muted: #676485;
+      --border: rgba(23, 21, 43, 0.09);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; font-family: system-ui, -apple-system, sans-serif; }
+    html, body {
+      margin: 0; padding: 0; min-height: 100%; background: var(--bg); color: var(--text);
+      overflow-x: hidden; transition: background 0.25s, color 0.25s;
+    }
+    .shell {
+      min-height: 100dvh; display: flex; flex-direction: column;
+      padding-top: var(--safe-top); padding-bottom: calc(80px + var(--safe-bottom));
+    }
+    header {
+      position: sticky; top: 0; z-index: 20;
+      padding: 14px 18px; display: flex; justify-content: space-between; align-items: center;
+      background: rgba(20, 19, 38, 0.86); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    body.light header { background: rgba(243, 244, 250, 0.88); }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .logo-box {
+      width: 40px; height: 40px; border-radius: 13px;
+      background: linear-gradient(145deg, #A288FF, #5E3BE6);
+      box-shadow: 0 8px 18px var(--primary-glow), inset 0 2px 3px rgba(255,255,255,0.4);
+      display: grid; place-items: center; font-size: 20px; color: #fff; font-weight: 900;
+    }
+    .brand h1 { margin: 0; font-size: 18px; font-weight: 800; }
+    .brand small { display: block; font-size: 11px; color: var(--muted); }
+    .icon-btn {
+      width: 38px; height: 38px; border-radius: 12px; border: 1px solid var(--border);
+      background: var(--card); color: var(--text); font-size: 16px; cursor: pointer;
+    }
+    main { flex: 1; padding: 16px; max-width: 620px; width: 100%; margin: 0 auto; }
+
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 20px;
+      padding: 16px; margin-bottom: 14px; box-shadow: 0 8px 22px rgba(0,0,0,0.08);
+    }
+    .card h3 { margin: 0 0 10px; font-size: 15.5px; font-weight: 800; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 5px; font-weight: 600; }
+    input, select {
+      width: 100%; padding: 11px 12px; border-radius: 12px; border: 1px solid var(--border);
+      background: var(--bg); color: var(--text); font-size: 14px; outline: none;
+    }
+    input:focus, select:focus { border-color: var(--primary); }
+
+    .crit-row {
+      display: grid; grid-template-columns: 1.4fr 0.7fr 0.7fr 0.7fr auto; gap: 6px;
+      align-items: center; margin-bottom: 8px;
+    }
+    .crit-row input { padding: 9px 8px; font-size: 13px; text-align: center; }
+    .crit-row input.c-name { text-align: right; }
+
+    .btn-main {
+      width: 100%; padding: 13px; border-radius: 14px; border: none;
+      background: linear-gradient(145deg, #9B7EFF, #6342EB); color: #fff;
+      font-size: 15px; font-weight: 800; cursor: pointer;
+      box-shadow: 0 8px 20px var(--primary-glow), inset 0 1px 2px rgba(255,255,255,0.4);
+    }
+    .btn-sec {
+      padding: 9px 12px; border-radius: 11px; border: 1px solid var(--border);
+      background: var(--card-2); color: var(--text); font-size: 12.5px; font-weight: 700; cursor: pointer;
+    }
+
+    .result-box {
+      border-radius: 18px; padding: 16px; margin-top: 12px;
+      background: linear-gradient(135deg, rgba(138,107,255,0.18), rgba(44,234,163,0.12));
+      border: 1px solid rgba(138,107,255,0.35);
+    }
+    .score-bar { height: 10px; border-radius: 99px; background: var(--bg); overflow: hidden; margin: 6px 0 12px; }
+    .score-fill { height: 100%; border-radius: 99px; transition: width 0.35s ease; }
+
+    .view { display: none; }
+    .view.active { display: block; animation: fadeUp 0.2s ease; }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    .log-item {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      padding: 14px; margin-bottom: 10px;
+    }
+    .log-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+    .pill { padding: 3px 9px; border-radius: 10px; font-size: 11px; font-weight: 800; background: rgba(44,234,163,0.16); color: var(--accent); }
+
+    nav.bottom-bar {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 30;
+      background: var(--card); border-top: 1px solid var(--border);
+      display: grid; grid-template-columns: 1fr 1fr; padding: 8px 12px calc(8px + var(--safe-bottom));
+    }
+    .nav-item {
+      background: none; border: none; color: var(--muted); font-size: 12px; font-weight: 700;
+      display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer;
+    }
+    .nav-item.active { color: var(--primary); }
+    .nav-item span { font-size: 20px; }
+  </style>
+</head>
+<body>
+<div class="shell">
+  <header>
+    <div class="brand">
+      <div class="logo-box">⚖️</div>
+      <div>
+        <h1>قرّار</h1>
+        <small>مُفكِّك القرارات والموازنة الذكية</small>
+      </div>
+    </div>
+    <button class="icon-btn" id="themeBtn" title="تبديل المظهر">☀️</button>
+  </header>
+
+  <main>
+    <section id="view-decide" class="view active">
+      <div class="card">
+        <h3>🎯 ما القرار الذي يحيّرك؟</h3>
+        <input type="text" id="decTitle" placeholder="مثلاً: شراء هاتف جديد الآن أم الانتظار؟" style="margin-bottom:10px;" />
+        <div class="grid-2">
+          <div>
+            <label>الخيار الأول (أ)</label>
+            <input type="text" id="optA" value="الخيار الأول" />
+          </div>
+          <div>
+            <label>الخيار الثاني (ب)</label>
+            <input type="text" id="optB" value="الخيار الثاني" />
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <h3 style="margin:0;">📊 المعايير والدرجات (من 1 إلى 10)</h3>
+          <button class="btn-sec" id="addCritBtn">+ معيار</button>
+        </div>
+        <div class="crit-row" style="font-size:11px;color:var(--muted);font-weight:700;">
+          <span>المعيار</span>
+          <span style="text-align:center;">أهميته</span>
+          <span style="text-align:center;">درجة أ</span>
+          <span style="text-align:center;">درجة ب</span>
+          <span></span>
+        </div>
+        <div id="critContainer"></div>
+      </div>
+
+      <div class="card">
+        <h3>⏳ اختبار ندم 30 يوماً</h3>
+        <label>أي خيار ستندم أكثر لو لم تختره بعد شهر؟</label>
+        <select id="regretSel">
+          <option value="none">متقارب / غير متأكد</option>
+          <option value="a">سأندم لو فاتني الخيار الأول (أ)</option>
+          <option value="b">سأندم لو فاتني الخيار الثاني (ب)</option>
+        </select>
+      </div>
+
+      <button class="btn-main" id="calcBtn">احسب القرار الآن وحفظه</button>
+
+      <div id="resultArea"></div>
+    </section>
+
+    <section id="view-history" class="view">
+      <div id="historyList"></div>
+    </section>
+  </main>
+
+  <nav class="bottom-bar">
+    <button class="nav-item active" data-view="view-decide"><span>⚖️</span>موازنة قرار</button>
+    <button class="nav-item" data-view="view-history"><span>🗂️</span>سجل قراراتي</button>
+  </nav>
+</div>
+
+<script>
+  const storage = {
+    get: (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } },
+    set: (k, v) => localStorage.setItem(k, JSON.stringify(v))
+  };
+
+  let logs = storage.get('qarar_logs', []);
+
+  if (storage.get('qarar_light', false)) {
+    document.body.classList.add('light');
+    document.getElementById('themeBtn').textContent = '🌙';
+  }
+  document.getElementById('themeBtn').onclick = () => {
+    const l = document.body.classList.toggle('light');
+    document.getElementById('themeBtn').textContent = l ? '🌙' : '☀️';
+    storage.set('qarar_light', l);
+  };
+
+  document.querySelectorAll('.nav-item').forEach(btn => {
+    btn.onclick = () => {
+      document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(btn.dataset.view).classList.add('active');
+      if (btn.dataset.view === 'view-history') renderLogs();
+    };
+  });
+
+  const container = document.getElementById('critContainer');
+  function addCriterion(name = '', weight = 8, a = 7, b = 6) {
+    const row = document.createElement('div');
+    row.className = 'crit-row';
+    row.innerHTML = `
+      <input type="text" class="c-name" value="${name}" placeholder="اسم المعيار" />
+      <input type="number" class="c-w" value="${weight}" min="1" max="10" />
+      <input type="number" class="c-a" value="${a}" min="1" max="10" />
+      <input type="number" class="c-b" value="${b}" min="1" max="10" />
+      <button class="btn-sec" style="padding:8px;color:#FF5252;">✕</button>
+    `;
+    row.querySelector('button').onclick = () => row.remove();
+    container.appendChild(row);
+  }
+
+  document.getElementById('addCritBtn').onclick = () => addCriterion('', 7, 5, 5);
+  addCriterion('التكلفة والميزانية', 9, 6, 8);
+  addCriterion('الراحة وتوفير الوقت', 8, 8, 5);
+  addCriterion('الفائدة طويلة المدى', 8, 7, 7);
+
+  function clamp10(v) { return Math.max(1, Math.min(10, Number(v) || 1)); }
+
+  document.getElementById('calcBtn').onclick = () => {
+    const title = document.getElementById('decTitle').value.trim() || 'قرار بدون عنوان';
+    const optA = document.getElementById('optA').value.trim() || 'الخيار الأول';
+    const optB = document.getElementById('optB').value.trim() || 'الخيار الثاني';
+    const regret = document.getElementById('regretSel').value;
+
+    let sumA = 0, sumB = 0, maxPossible = 0;
+    document.querySelectorAll('.crit-row').forEach(row => {
+      const nameInput = row.querySelector('.c-name');
+      if (!nameInput) return;
+      const w = clamp10(row.querySelector('.c-w').value);
+      const a = clamp10(row.querySelector('.c-a').value);
+      const b = clamp10(row.querySelector('.c-b').value);
+      sumA += w * a;
+      sumB += w * b;
+      maxPossible += w * 10;
+    });
+
+    if (regret === 'a') sumA += maxPossible * 0.06;
+    if (regret === 'b') sumB += maxPossible * 0.06;
+
+    const total = Math.max(1, sumA + sumB);
+    const pctA = Math.round((sumA / total) * 100);
+    const pctB = 100 - pctA;
+    const winner = pctA >= pctB ? optA : optB;
+    const winPct = Math.max(pctA, pctB);
+
+    document.getElementById('resultArea').innerHTML = `
+      <div class="result-box">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <strong>الترجيح الأرجح: ${winner}</strong>
+          <span class="pill">${winPct}% أرجحية</span>
+        </div>
+        <div style="margin-top:12px;font-size:13px;">${optA} (${pctA}%)</div>
+        <div class="score-bar"><div class="score-fill" style="width:${pctA}%;background:var(--primary);"></div></div>
+        <div style="font-size:13px;">${optB} (${pctB}%)</div>
+        <div class="score-bar"><div class="score-fill" style="width:${pctB}%;background:var(--accent);"></div></div>
+      </div>
+    `;
+
+    logs.unshift({
+      id: Date.now(),
+      title,
+      winner,
+      winPct,
+      date: new Date().toLocaleDateString('ar-IQ')
+    });
+    storage.set('qarar_logs', logs);
+  };
+
+  function renderLogs() {
+    const el = document.getElementById('historyList');
+    el.innerHTML = logs.length ? '' : '<div class="card" style="text-align:center;color:var(--muted);">لم تحفظ أي قرارات بعد.</div>';
+    logs.forEach(item => {
+      const div = document.createElement('div');
+      div.className = 'log-item';
+      div.innerHTML = `
+        <div class="log-top">
+          <strong>${item.title}</strong>
+          <span class="pill">${item.winPct}%</span>
+        </div>
+        <div style="font-size:13px;color:var(--muted);">الاختيار الأرجح: <b style="color:var(--text);">${item.winner}</b> • ${item.date}</div>
+      `;
+      el.appendChild(div);
+    });
+  }
+</script>
+</body>
+</html>
