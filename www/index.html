@@ -14,6 +14,7 @@
       --primary-glow: rgba(138, 107, 255, 0.42);
       --accent: #2CEAA3;
       --warn: #FFB84D;
+      --danger: #FF5252;
       --text: #F7F7FC;
       --muted: #9E9BC2;
       --border: rgba(255, 255, 255, 0.09);
@@ -35,7 +36,7 @@
     }
     .shell {
       min-height: 100dvh; display: flex; flex-direction: column;
-      padding-top: var(--safe-top); padding-bottom: calc(80px + var(--safe-bottom));
+      padding-top: var(--safe-top); padding-bottom: calc(84px + var(--safe-bottom));
     }
     header {
       position: sticky; top: 0; z-index: 20;
@@ -53,11 +54,27 @@
     }
     .brand h1 { margin: 0; font-size: 18px; font-weight: 800; }
     .brand small { display: block; font-size: 11px; color: var(--muted); }
+    .top-btns { display: flex; gap: 8px; }
     .icon-btn {
       width: 38px; height: 38px; border-radius: 12px; border: 1px solid var(--border);
       background: var(--card); color: var(--text); font-size: 16px; cursor: pointer;
+      display: grid; place-items: center;
     }
     main { flex: 1; padding: 16px; max-width: 620px; width: 100%; margin: 0 auto; }
+
+    /* Templates Bar */
+    .templates-row {
+      display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 12px;
+      scrollbar-width: none;
+    }
+    .templates-row::-webkit-scrollbar { display: none; }
+    .tpl-chip {
+      padding: 8px 13px; border-radius: 13px; border: 1px solid var(--border);
+      background: var(--card); color: var(--text); font-size: 12.5px; font-weight: 700;
+      white-space: nowrap; cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+      transition: transform 0.15s, border-color 0.2s;
+    }
+    .tpl-chip:active { transform: scale(0.96); border-color: var(--primary); }
 
     .card {
       background: var(--card); border: 1px solid var(--border); border-radius: 20px;
@@ -79,40 +96,159 @@
     .crit-row input { padding: 9px 8px; font-size: 13px; text-align: center; }
     .crit-row input.c-name { text-align: right; }
 
+    /* Custom Regret Trigger */
+    .select-trigger {
+      width: 100%; padding: 12px 14px; border-radius: 13px; border: 1px solid var(--border);
+      background: var(--bg); color: var(--text); font-size: 14px; font-weight: 600;
+      display: flex; justify-content: space-between; align-items: center; cursor: pointer;
+    }
+    .select-trigger:active { border-color: var(--primary); }
+
+    .action-row { display: grid; grid-template-columns: 1fr auto; gap: 10px; }
     .btn-main {
       width: 100%; padding: 13px; border-radius: 14px; border: none;
       background: linear-gradient(145deg, #9B7EFF, #6342EB); color: #fff;
       font-size: 15px; font-weight: 800; cursor: pointer;
       box-shadow: 0 8px 20px var(--primary-glow), inset 0 1px 2px rgba(255,255,255,0.4);
     }
+    .btn-main:active { transform: scale(0.98); }
+    .btn-reset {
+      padding: 13px 15px; border-radius: 14px; border: 1px solid var(--border);
+      background: var(--card); color: var(--muted); font-size: 13.5px; font-weight: 800; cursor: pointer;
+    }
     .btn-sec {
       padding: 9px 12px; border-radius: 11px; border: 1px solid var(--border);
       background: var(--card-2); color: var(--text); font-size: 12.5px; font-weight: 700; cursor: pointer;
     }
 
+    .warn-note {
+      font-size: 12px; color: var(--warn); margin-top: 6px; display: none;
+    }
+
     .result-box {
-      border-radius: 18px; padding: 16px; margin-top: 12px;
+      border-radius: 18px; padding: 16px; margin-top: 14px;
       background: linear-gradient(135deg, rgba(138,107,255,0.18), rgba(44,234,163,0.12));
       border: 1px solid rgba(138,107,255,0.35);
     }
     .score-bar { height: 10px; border-radius: 99px; background: var(--bg); overflow: hidden; margin: 6px 0 12px; }
     .score-fill { height: 100%; border-radius: 99px; transition: width 0.35s ease; }
+    .reason-box {
+      margin-top: 10px; padding: 11px 12px; border-radius: 13px;
+      background: rgba(20, 19, 38, 0.45); border: 1px solid var(--border);
+      font-size: 12.5px; line-height: 1.6; color: var(--text);
+    }
+    body.light .reason-box { background: rgba(255, 255, 255, 0.72); }
 
     .view { display: none; }
     .view.active { display: block; animation: fadeUp 0.2s ease; }
     @keyframes fadeUp { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
 
     .log-item {
-      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
-      padding: 14px; margin-bottom: 10px;
+      background: var(--card); border: 1px solid var(--border); border-radius: 18px;
+      padding: 14px; margin-bottom: 12px; box-shadow: 0 6px 18px rgba(0,0,0,0.06);
     }
-    .log-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
-    .pill { padding: 3px 9px; border-radius: 10px; font-size: 11px; font-weight: 800; background: rgba(44,234,163,0.16); color: var(--accent); }
+    .log-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
+    .pill { padding: 3px 9px; border-radius: 10px; font-size: 11px; font-weight: 800; background: rgba(44,234,163,0.16); color: var(--accent); white-space: nowrap; }
+    .rate-row { display: flex; gap: 6px; margin-top: 10px; flex-wrap: wrap; }
+    .rate-btn {
+      flex: 1; padding: 6px 8px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--bg); color: var(--muted); font-size: 11.5px; font-weight: 700; cursor: pointer;
+    }
+    .rate-btn.active { border-color: var(--primary); background: rgba(138,107,255,0.18); color: var(--text); }
+    .log-actions {
+      display: flex; gap: 8px; margin-top: 10px; padding-top: 9px; border-top: 1px solid var(--border);
+    }
+    .log-act-btn {
+      flex: 1; padding: 7px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--card-2); color: var(--text); font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .log-act-btn.del { color: var(--danger); }
+
+    /* About View Styling */
+    .about-hero {
+      text-align: center; padding: 22px 16px; border-radius: 22px;
+      background: linear-gradient(145deg, rgba(138, 107, 255, 0.2), rgba(44, 234, 163, 0.1));
+      border: 1px solid rgba(138, 107, 255, 0.35); margin-bottom: 14px;
+    }
+    .about-badge {
+      width: 64px; height: 64px; border-radius: 20px; margin: 0 auto 12px;
+      background: linear-gradient(145deg, #A288FF, #5E3BE6);
+      box-shadow: 0 10px 24px var(--primary-glow), inset 0 2px 4px rgba(255,255,255,0.45);
+      display: grid; place-items: center; font-size: 30px; color: #fff;
+    }
+    .about-hero h2 { margin: 0 0 4px; font-size: 20px; font-weight: 800; }
+    .about-hero p { margin: 0; font-size: 13px; color: var(--muted); }
+    .dev-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 11px 0; border-bottom: 1px solid var(--border); font-size: 13.5px;
+    }
+    .dev-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .dev-row span { color: var(--muted); }
+    .dev-row strong { color: var(--text); font-weight: 800; }
+    .dua-box {
+      text-align: center; padding: 14px; border-radius: 16px;
+      background: var(--bg); border: 1px dashed rgba(138, 107, 255, 0.45);
+      font-size: 14px; font-weight: 700; color: var(--accent); margin-bottom: 14px;
+    }
+    .site-btn {
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      width: 100%; padding: 13px; border-radius: 14px; text-decoration: none;
+      background: linear-gradient(145deg, #9B7EFF, #6342EB); color: #fff;
+      font-size: 14.5px; font-weight: 800;
+      box-shadow: 0 8px 20px var(--primary-glow), inset 0 1px 2px rgba(255,255,255,0.4);
+    }
+
+    /* Bottom Sheet Modal */
+    .sheet-backdrop {
+      position: fixed; inset: 0; z-index: 60;
+      background: rgba(8, 7, 18, 0.72); backdrop-filter: blur(6px);
+      display: none; align-items: flex-end; justify-content: center;
+    }
+    .sheet-backdrop.open { display: flex; }
+    .bottom-sheet {
+      width: 100%; max-width: 620px; background: var(--card);
+      border-top-left-radius: 26px; border-top-right-radius: 26px;
+      border-top: 1px solid rgba(138, 107, 255, 0.35);
+      padding: 12px 18px calc(22px + var(--safe-bottom));
+      box-shadow: 0 -12px 35px rgba(0,0,0,0.45);
+      animation: slideSheet 0.22s ease;
+    }
+    @keyframes slideSheet { from { transform: translateY(100%); } to { transform: translateY(0); } }
+    .sheet-handle {
+      width: 42px; height: 4px; border-radius: 99px; background: var(--border); margin: 0 auto 12px;
+    }
+    .sheet-head {
+      display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;
+    }
+    .sheet-head h3 { margin: 0; font-size: 16px; font-weight: 800; }
+    .radio-card {
+      padding: 13px 14px; border-radius: 16px; border: 1px solid var(--border);
+      background: var(--card-2); margin-bottom: 10px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      cursor: pointer; transition: all 0.18s ease;
+    }
+    .radio-card.selected {
+      border-color: var(--primary);
+      background: linear-gradient(135deg, rgba(138,107,255,0.22), rgba(44,234,163,0.1));
+      box-shadow: 0 6px 18px rgba(138, 107, 255, 0.22);
+    }
+    .radio-card strong { display: block; font-size: 14px; margin-bottom: 2px; }
+    .radio-card small { font-size: 11.5px; color: var(--muted); }
+    .radio-dot {
+      width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--muted);
+      display: grid; place-items: center; flex-shrink: 0;
+    }
+    .radio-card.selected .radio-dot {
+      border-color: var(--accent); box-shadow: 0 0 10px rgba(44,234,163,0.5);
+    }
+    .radio-card.selected .radio-dot::after {
+      content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--accent);
+    }
 
     nav.bottom-bar {
       position: fixed; bottom: 0; left: 0; right: 0; z-index: 30;
       background: var(--card); border-top: 1px solid var(--border);
-      display: grid; grid-template-columns: 1fr 1fr; padding: 8px 12px calc(8px + var(--safe-bottom));
+      display: grid; grid-template-columns: repeat(3, 1fr); padding: 8px 10px calc(8px + var(--safe-bottom));
     }
     .nav-item {
       background: none; border: none; color: var(--muted); font-size: 12px; font-weight: 700;
@@ -120,39 +256,6 @@
     }
     .nav-item.active { color: var(--primary); }
     .nav-item span { font-size: 20px; }
-    .about-overlay { display:none; position:fixed; inset:0; z-index:60; background:rgba(0,0,0,.68); align-items:center; justify-content:center; padding:22px; }
-    .about-overlay.open { display:flex; }
-    .about-panel { width:100%; max-width:390px; background:var(--card); color:var(--text); border:1px solid var(--border); border-radius:20px; padding:22px 18px; text-align:center; box-shadow:0 18px 50px rgba(0,0,0,.3); }
-    .about-panel h3 { margin:0 0 14px; font-size:17px; }
-    .about-panel p { margin:7px 0; font-size:14px; }
-    .about-panel .dua { margin-top:16px; font-size:10px; line-height:1.7; color:var(--muted); }
-    .about-panel a { color:var(--primary); font-size:13px; font-weight:700; text-decoration:none; display:inline-block; margin-top:10px; }
-
-    /* Custom 3D regret bottom sheet */
-    .regret-trigger { width:100%; display:flex; align-items:center; justify-content:space-between; gap:12px; padding:13px 14px; border-radius:13px; border:1px solid var(--border); background:linear-gradient(145deg,var(--card-2),var(--bg)); color:var(--text); font-size:14px; text-align:right; cursor:pointer; box-shadow:0 5px 12px rgba(0,0,0,.13), inset 0 1px 0 rgba(255,255,255,.08); }
-    .regret-trigger .trigger-arrow { color:var(--primary); font-size:18px; }
-    .regret-overlay { position:fixed; inset:0; z-index:70; display:flex; align-items:flex-end; justify-content:center; padding:0; background:rgba(5,4,18,.58); opacity:0; visibility:hidden; transition:opacity .24s ease,visibility .24s ease; }
-    .regret-overlay.open { opacity:1; visibility:visible; }
-    .regret-sheet { width:100%; max-width:620px; padding:12px 18px calc(22px + var(--safe-bottom)); border:1px solid rgba(138,107,255,.28); border-bottom:0; border-radius:25px 25px 0 0; background:linear-gradient(155deg,#242042 0%,#1A1730 72%); color:#F7F7FC; box-shadow:0 -18px 55px rgba(0,0,0,.42), inset 0 1px 0 rgba(255,255,255,.12); transform:translateY(35px); transition:transform .28s cubic-bezier(.2,.8,.2,1); }
-    .regret-overlay.open .regret-sheet { transform:translateY(0); }
-    body.light .regret-sheet { background:linear-gradient(155deg,#fff 0%,#F0EEFC 100%); color:#17152B; border-color:rgba(138,107,255,.22); box-shadow:0 -16px 45px rgba(37,28,76,.18),inset 0 1px 0 #fff; }
-    .regret-sheet-head { display:flex; align-items:center; justify-content:space-between; margin-bottom:7px; }
-    .regret-sheet-head h3 { margin:0; font-size:17px; font-weight:850; }
-    .regret-close { width:34px; height:34px; border-radius:11px; border:1px solid rgba(255,255,255,.12); background:rgba(255,255,255,.07); color:inherit; font-size:19px; cursor:pointer; }
-    body.light .regret-close { border-color:var(--border); background:#fff; }
-    .regret-subtitle { margin:0 0 16px; color:var(--muted); font-size:12px; }
-    .regret-options { display:grid; gap:10px; }
-    .regret-option { width:100%; display:flex; align-items:center; gap:12px; min-height:61px; padding:12px 13px; border-radius:16px; border:1px solid rgba(255,255,255,.1); background:linear-gradient(145deg,rgba(255,255,255,.075),rgba(255,255,255,.025)); color:inherit; text-align:right; font-size:13px; font-weight:700; cursor:pointer; box-shadow:0 7px 15px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.09); transition:border-color .18s,transform .18s,box-shadow .18s; }
-    body.light .regret-option { border-color:rgba(23,21,43,.09); background:linear-gradient(145deg,#fff,#F1EFFA); box-shadow:0 6px 14px rgba(42,32,80,.09),inset 0 1px 0 #fff; }
-    .regret-option:active { transform:translateY(1px) scale(.995); }
-    .regret-option.selected { border-color:var(--primary); background:linear-gradient(145deg,rgba(138,107,255,.24),rgba(44,234,163,.07)); box-shadow:0 0 0 1px rgba(138,107,255,.22),0 8px 20px rgba(91,64,190,.2),inset 0 1px 0 rgba(255,255,255,.16); }
-    .regret-radio { flex:0 0 22px; width:22px; height:22px; display:grid; place-items:center; border-radius:50%; border:2px solid #8B86A8; box-shadow:inset 0 2px 4px rgba(0,0,0,.2); }
-    .regret-option.selected .regret-radio { border-color:var(--primary); box-shadow:0 0 0 3px rgba(138,107,255,.16),0 0 13px rgba(138,107,255,.65); }
-    .regret-radio::after { content:""; width:9px; height:9px; border-radius:50%; background:transparent; }
-    .regret-option.selected .regret-radio::after { background:var(--accent); box-shadow:0 0 9px rgba(44,234,163,.85); }
-    .regret-option-text { flex:1; line-height:1.55; }
-    .regret-confirm { margin-top:17px; width:100%; padding:14px; border:0; border-radius:14px; color:#fff; font-size:14px; font-weight:850; cursor:pointer; background:linear-gradient(145deg,#9B7EFF,#6342EB); box-shadow:0 9px 22px rgba(112,79,225,.38),inset 0 1px 2px rgba(255,255,255,.42); }
-    @media (prefers-reduced-motion:reduce) { .regret-overlay,.regret-sheet,.regret-option { transition:none; } }
   </style>
 </head>
 <body>
@@ -165,14 +268,20 @@
         <small>مُفكِّك القرارات والموازنة الذكية</small>
       </div>
     </div>
-    <div style="display:flex;gap:7px;align-items:center;">
-      <button class="icon-btn" id="aboutBtn" title="حول التطبيق">ⓘ</button>
+    <div class="top-btns">
       <button class="icon-btn" id="themeBtn" title="تبديل المظهر">☀️</button>
     </div>
   </header>
 
   <main>
+    <!-- 1. موازنة قرار -->
     <section id="view-decide" class="view active">
+      <div class="templates-row">
+        <button class="tpl-chip" data-tpl="device">📱 شراء جهاز</button>
+        <button class="tpl-chip" data-tpl="finance">💰 قرار مالي</button>
+        <button class="tpl-chip" data-tpl="work">💼 عرض أو خطوة عمل</button>
+      </div>
+
       <div class="card">
         <h3>🎯 ما القرار الذي يحيّرك؟</h3>
         <input type="text" id="decTitle" placeholder="مثلاً: شراء هاتف جديد الآن أم الانتظار؟" style="margin-bottom:10px;" />
@@ -201,70 +310,114 @@
           <span></span>
         </div>
         <div id="critContainer"></div>
+        <div class="warn-note" id="emptyCritWarn">⚠️ تم تجاهل المعايير التي لا تحمل اسماً في الحساب.</div>
       </div>
 
       <div class="card">
         <h3>⏳ اختبار ندم 30 يوماً</h3>
         <label>أي خيار ستندم أكثر لو لم تختره بعد شهر؟</label>
-        <button type="button" class="regret-trigger" id="regretOpenBtn" aria-haspopup="dialog" aria-controls="regretSheet">
-          <span id="regretCurrentLabel">متقارب / غير متأكد</span>
-          <span class="trigger-arrow">⌄</span>
+        <button type="button" class="select-trigger" id="openRegretSheet">
+          <span id="regretDisplayText">متقارب / غير متأكد</span>
+          <span style="color:var(--muted);">▾</span>
         </button>
-        <select id="regretSel" aria-hidden="true" tabindex="-1" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;">
-          <option value="none">متقارب / غير متأكد</option>
-          <option value="a">سأندم لو فاتني الخيار الأول (أ)</option>
-          <option value="b">سأندم لو فاتني الخيار الثاني (ب)</option>
-        </select>
       </div>
 
-      <button class="btn-main" id="calcBtn">احسب القرار الآن وحفظه</button>
+      <div class="action-row">
+        <button class="btn-main" id="calcBtn">احسب القرار الآن وحفظه</button>
+        <button class="btn-reset" id="resetBtn" title="تفريغ الحقول">🔄 جديد</button>
+      </div>
 
       <div id="resultArea"></div>
     </section>
 
+    <!-- 2. سجل قراراتي -->
     <section id="view-history" class="view">
       <div id="historyList"></div>
     </section>
-  </main>
 
-  <div class="regret-overlay" id="regretOverlay">
-    <section class="regret-sheet" id="regretSheet" role="dialog" aria-modal="true" aria-labelledby="regretSheetTitle">
-      <div class="regret-sheet-head">
-        <h3 id="regretSheetTitle">اختبار ندم 30 يوماً</h3>
-        <button type="button" class="regret-close" id="regretCloseBtn" aria-label="إغلاق">✕</button>
+    <!-- 3. حول التطبيق -->
+    <section id="view-about" class="view">
+      <div class="about-hero">
+        <div class="about-badge">⚖️</div>
+        <h2>تطبيق قرّار</h2>
+        <p>مُفكِّك القرارات والموازنة الذكية بالأوزان المنطقية</p>
       </div>
-      <p class="regret-subtitle">اختر الإجابة الأقرب إلى شعورك تجاه القرار.</p>
-      <div class="regret-options" id="regretOptions">
-        <button type="button" class="regret-option" data-value="none">
-          <span class="regret-radio"></span><span class="regret-option-text" id="regretTextNone">متقارب / غير متأكد</span>
-        </button>
-        <button type="button" class="regret-option" data-value="a">
-          <span class="regret-radio"></span><span class="regret-option-text" id="regretTextA">سأندم لو فاتني الخيار الأول (أ)</span>
-        </button>
-        <button type="button" class="regret-option" data-value="b">
-          <span class="regret-radio"></span><span class="regret-option-text" id="regretTextB">سأندم لو فاتني الخيار الثاني (ب)</span>
-        </button>
+
+      <div class="card">
+        <h3>✨ نبذة عن التطبيق</h3>
+        <p style="margin:0;font-size:13.5px;line-height:1.7;color:var(--muted);">
+          تطبيق ذكي يساعدك على حسم القرارات اليومية والمالية والشرائية بعيداً عن التردد، عبر حساب أوزان المعايير واختبار ندم 30 يوماً وحفظ سجل قراراتك بالكامل دون الحاجة للإنترنت.
+        </p>
       </div>
-      <button type="button" class="regret-confirm" id="regretConfirmBtn">تأكيد الاختيار</button>
+
+      <div class="card">
+        <h3>👨‍💻 فريق التطوير</h3>
+        <div class="dev-row">
+          <span>إعداد وتنفيذ</span>
+          <strong dir="ltr">Omar Hassan</strong>
+        </div>
+        <div class="dev-row">
+          <span>الإصدار والتطوير</span>
+          <strong>مجموعة Oshi</strong>
+        </div>
+        <div class="dev-row">
+          <span>رقم الإصدار</span>
+          <strong>1.0.0</strong>
+        </div>
+      </div>
+
+      <div class="dua-box">
+        🤲 اللهم بارك لنا في أوقاتنا ووفّقنا لما تحب وترضى
+      </div>
+
+      <a href="https://jodibaghdad-hub.github.io/oshi-apps-site/" target="_blank" rel="noopener noreferrer" class="site-btn">
+        🌐 زيارة موقع مجموعة أوشي (Oshi Apps)
+      </a>
     </section>
-  </div>
-
-  <div class="about-overlay" id="aboutOverlay" role="dialog" aria-modal="true" aria-labelledby="aboutTitle">
-    <div class="about-panel">
-      <h3 id="aboutTitle">حول التطبيق</h3>
-      <p><strong>قرّار – مساعد القرارات الذكي</strong></p>
-      <p>إعداد وتنفيذ: <strong>Omar Hassan</strong></p>
-      <p>من مجموعة <strong>Oshi</strong></p>
-      <a href="https://jodibaghdad-hub.github.io/oshi-apps-site/#apps" target="_blank" rel="noopener noreferrer">موقع أوشي</a>
-      <p class="dua">اللهم وفّقنا لما تحب وترضى، واكتب لنا الخير حيث كان.</p>
-      <button class="btn-sec" id="closeAboutBtn" style="margin-top:14px;min-width:90px;">إغلاق</button>
-    </div>
-  </div>
+  </main>
 
   <nav class="bottom-bar">
     <button class="nav-item active" data-view="view-decide"><span>⚖️</span>موازنة قرار</button>
     <button class="nav-item" data-view="view-history"><span>🗂️</span>سجل قراراتي</button>
+    <button class="nav-item" data-view="view-about"><span>ℹ️</span>حول التطبيق</button>
   </nav>
+</div>
+
+<!-- Custom Bottom Sheet for Regret Selection -->
+<div class="sheet-backdrop" id="regretBackdrop">
+  <div class="bottom-sheet">
+    <div class="sheet-handle"></div>
+    <div class="sheet-head">
+      <h3>⏳ أي خيار ستندم أكثر لو لم تختره؟</h3>
+      <button class="icon-btn" id="closeRegretSheet" style="width:32px;height:32px;">✕</button>
+    </div>
+
+    <div class="radio-card selected" data-val="none">
+      <div>
+        <strong>متقارب / غير متأكد</strong>
+        <small>الخياران بنفس الأهمية العاطفية</small>
+      </div>
+      <div class="radio-dot"></div>
+    </div>
+
+    <div class="radio-card" data-val="a">
+      <div>
+        <strong id="sheetOptALabel">سأندم لو فاتني الخيار الأول (أ)</strong>
+        <small>تفضيل شخصي للخيار الأول</small>
+      </div>
+      <div class="radio-dot"></div>
+    </div>
+
+    <div class="radio-card" data-val="b">
+      <div>
+        <strong id="sheetOptBLabel">سأندم لو فاتني الخيار الثاني (ب)</strong>
+        <small>تفضيل شخصي للخيار الثاني</small>
+      </div>
+      <div class="radio-dot"></div>
+    </div>
+
+    <button class="btn-main" id="confirmRegretBtn" style="margin-top:6px;">تأكيد الاختيار</button>
+  </div>
 </div>
 
 <script>
@@ -274,7 +427,10 @@
   };
 
   let logs = storage.get('qarar_logs', []);
+  let regretValue = 'none';
+  let pendingRegretValue = 'none';
 
+  // Theme
   if (storage.get('qarar_light', false)) {
     document.body.classList.add('light');
     document.getElementById('themeBtn').textContent = '🌙';
@@ -285,77 +441,62 @@
     storage.set('qarar_light', l);
   };
 
-  const aboutOverlay = document.getElementById('aboutOverlay');
-  document.getElementById('aboutBtn').onclick = () => aboutOverlay.classList.add('open');
-  document.getElementById('closeAboutBtn').onclick = () => aboutOverlay.classList.remove('open');
-  aboutOverlay.onclick = (event) => { if (event.target === aboutOverlay) aboutOverlay.classList.remove('open'); };
-
-  // Custom regret selector: keep the original select as the calculation value source.
-  const regretSelect = document.getElementById('regretSel');
-  const regretOverlay = document.getElementById('regretOverlay');
-  const regretOpenBtn = document.getElementById('regretOpenBtn');
-  let pendingRegretValue = regretSelect.value;
-
-  function updateRegretOptionLabels() {
-    const nameA = document.getElementById('optA').value.trim() || 'الخيار الأول';
-    const nameB = document.getElementById('optB').value.trim() || 'الخيار الثاني';
-    document.getElementById('regretTextA').textContent = 'سأندم لو فاتني ' + nameA + ' (أ)';
-    document.getElementById('regretTextB').textContent = 'سأندم لو فاتني ' + nameB + ' (ب)';
+  // Navigation
+  function switchTab(viewId) {
+    document.querySelectorAll('.nav-item').forEach(b => b.classList.toggle('active', b.dataset.view === viewId));
+    document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.id === viewId));
+    if (viewId === 'view-history') renderLogs();
   }
+  document.querySelectorAll('.nav-item').forEach(btn => {
+    btn.onclick = () => switchTab(btn.dataset.view);
+  });
 
-  function refreshRegretSelection() {
-    const selectedOption = regretSelect.options[regretSelect.selectedIndex];
-    document.getElementById('regretCurrentLabel').textContent = selectedOption ? selectedOption.textContent : 'متقارب / غير متأكد';
-    document.querySelectorAll('#regretOptions .regret-option').forEach(option => {
-      const selected = option.dataset.value === pendingRegretValue;
-      option.classList.toggle('selected', selected);
-      option.setAttribute('aria-pressed', selected ? 'true' : 'false');
+  // Regret Bottom Sheet Logic
+  const regretBackdrop = document.getElementById('regretBackdrop');
+  function syncRegretLabels() {
+    const aName = document.getElementById('optA').value.trim() || 'الخيار الأول (أ)';
+    const bName = document.getElementById('optB').value.trim() || 'الخيار الثاني (ب)';
+    document.getElementById('sheetOptALabel').textContent = `سأندم لو فاتني: ${aName}`;
+    document.getElementById('sheetOptBLabel').textContent = `سأندم لو فاتني: ${bName}`;
+    if (regretValue === 'none') document.getElementById('regretDisplayText').textContent = 'متقارب / غير متأكد';
+    if (regretValue === 'a') document.getElementById('regretDisplayText').textContent = `سأندم لو فاتني: ${aName}`;
+    if (regretValue === 'b') document.getElementById('regretDisplayText').textContent = `سأندم لو فاتني: ${bName}`;
+  }
+  document.getElementById('optA').addEventListener('input', syncRegretLabels);
+  document.getElementById('optB').addEventListener('input', syncRegretLabels);
+
+  function highlightRadio(val) {
+    document.querySelectorAll('.radio-card').forEach(c => {
+      c.classList.toggle('selected', c.dataset.val === val);
     });
   }
 
-  function openRegretSheet() {
-    pendingRegretValue = regretSelect.value;
-    updateRegretOptionLabels();
-    refreshRegretSelection();
-    regretOverlay.classList.add('open');
-  }
-
-  function closeRegretSheet() {
-    regretOverlay.classList.remove('open');
-  }
-
-  regretOpenBtn.onclick = openRegretSheet;
-  document.getElementById('regretCloseBtn').onclick = closeRegretSheet;
-  regretOverlay.addEventListener('click', event => {
-    if (event.target === regretOverlay) closeRegretSheet();
-  });
-  document.querySelectorAll('#regretOptions .regret-option').forEach(option => {
-    option.onclick = () => {
-      pendingRegretValue = option.dataset.value;
-      refreshRegretSelection();
-    };
-  });
-  document.getElementById('regretConfirmBtn').onclick = () => {
-    regretSelect.value = pendingRegretValue;
-    refreshRegretSelection();
-    closeRegretSheet();
+  document.getElementById('openRegretSheet').onclick = () => {
+    syncRegretLabels();
+    pendingRegretValue = regretValue;
+    highlightRadio(pendingRegretValue);
+    regretBackdrop.classList.add('open');
   };
-  document.getElementById('optA').addEventListener('input', updateRegretOptionLabels);
-  document.getElementById('optB').addEventListener('input', updateRegretOptionLabels);
-  updateRegretOptionLabels();
-  refreshRegretSelection();
+  document.getElementById('closeRegretSheet').onclick = () => regretBackdrop.classList.remove('open');
+  regretBackdrop.onclick = (e) => { if (e.target === regretBackdrop) regretBackdrop.classList.remove('open'); };
 
-  document.querySelectorAll('.nav-item').forEach(btn => {
-    btn.onclick = () => {
-      document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
-      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
-      btn.classList.add('active');
-      document.getElementById(btn.dataset.view).classList.add('active');
-      if (btn.dataset.view === 'view-history') renderLogs();
+  document.querySelectorAll('.radio-card').forEach(card => {
+    card.onclick = () => {
+      pendingRegretValue = card.dataset.val;
+      highlightRadio(pendingRegretValue);
     };
   });
 
+  document.getElementById('confirmRegretBtn').onclick = () => {
+    regretValue = pendingRegretValue;
+    syncRegretLabels();
+    regretBackdrop.classList.remove('open');
+  };
+
+  // Criteria Management
   const container = document.getElementById('critContainer');
+  function clamp10(v) { return Math.max(1, Math.min(10, Math.round(Number(v) || 1))); }
+
   function addCriterion(name = '', weight = 8, a = 7, b = 6) {
     const row = document.createElement('div');
     row.className = 'crit-row';
@@ -364,49 +505,150 @@
       <input type="number" class="c-w" value="${weight}" min="1" max="10" />
       <input type="number" class="c-a" value="${a}" min="1" max="10" />
       <input type="number" class="c-b" value="${b}" min="1" max="10" />
-      <button class="btn-sec" style="padding:8px;color:#FF5252;">✕</button>
+      <button type="button" class="btn-sec" style="padding:8px;color:#FF5252;">✕</button>
     `;
+    row.querySelectorAll('input[type="number"]').forEach(inp => {
+      inp.addEventListener('blur', () => { inp.value = clamp10(inp.value); });
+    });
     row.querySelector('button').onclick = () => row.remove();
     container.appendChild(row);
   }
 
   document.getElementById('addCritBtn').onclick = () => addCriterion('', 7, 5, 5);
-  addCriterion('التكلفة والميزانية', 9, 6, 8);
-  addCriterion('الراحة وتوفير الوقت', 8, 8, 5);
-  addCriterion('الفائدة طويلة المدى', 8, 7, 7);
 
-  function clamp10(v) { return Math.max(1, Math.min(10, Number(v) || 1)); }
+  function loadDefaultCriteria() {
+    container.innerHTML = '';
+    addCriterion('التكلفة والميزانية', 9, 6, 8);
+    addCriterion('الراحة وتوفير الوقت', 8, 8, 5);
+    addCriterion('الفائدة طويلة المدى', 8, 7, 7);
+  }
+  loadDefaultCriteria();
 
+  // Templates
+  const templates = {
+    device: {
+      title: 'شراء جهاز جديد أم الانتظار',
+      optA: 'شراء الآن',
+      optB: 'الانتظار / بديل اقتصادي',
+      criteria: [
+        ['السعر وتوفر الميزانية', 9, 5, 9],
+        ['الأداء والمواصفات', 8, 9, 6],
+        ['الحاجة الفعلية اليومية', 8, 8, 5]
+      ]
+    },
+    finance: {
+      title: 'قرار مالي أو استثماري',
+      optA: 'الدخول في الفرصة',
+      optB: 'الاحتفاظ بالسيولة',
+      criteria: [
+        ['نسبة الأمان وقلة المخاطرة', 9, 5, 9],
+        ['العائد المتوقع', 8, 8, 4],
+        ['سهولة الاسترداد عند الحاجة', 7, 5, 9]
+      ]
+    },
+    work: {
+      title: 'قبول عرض أو خطوة عمل جديدة',
+      optA: 'قبول الخطوة الجديدة',
+      optB: 'الاستمرار في الوضع الحالي',
+      criteria: [
+        ['الدخل والمردود المادي', 9, 8, 6],
+        ['الاستقرار وراحة البال', 8, 6, 8],
+        ['التطور واكتساب الخبرة', 8, 9, 5]
+      ]
+    }
+  };
+
+  document.querySelectorAll('.tpl-chip').forEach(btn => {
+    btn.onclick = () => {
+      const tpl = templates[btn.dataset.tpl];
+      if (!tpl) return;
+      document.getElementById('decTitle').value = tpl.title;
+      document.getElementById('optA').value = tpl.optA;
+      document.getElementById('optB').value = tpl.optB;
+      container.innerHTML = '';
+      tpl.criteria.forEach(c => addCriterion(c[0], c[1], c[2], c[3]));
+      regretValue = 'none';
+      syncRegretLabels();
+      document.getElementById('resultArea').innerHTML = '';
+      document.getElementById('emptyCritWarn').style.display = 'none';
+    };
+  });
+
+  // Reset Form
+  document.getElementById('resetBtn').onclick = () => {
+    document.getElementById('decTitle').value = '';
+    document.getElementById('optA').value = 'الخيار الأول';
+    document.getElementById('optB').value = 'الخيار الثاني';
+    regretValue = 'none';
+    syncRegretLabels();
+    loadDefaultCriteria();
+    document.getElementById('resultArea').innerHTML = '';
+    document.getElementById('emptyCritWarn').style.display = 'none';
+  };
+
+  // Calculate Decision
   document.getElementById('calcBtn').onclick = () => {
     const title = document.getElementById('decTitle').value.trim() || 'قرار بدون عنوان';
     const optA = document.getElementById('optA').value.trim() || 'الخيار الأول';
     const optB = document.getElementById('optB').value.trim() || 'الخيار الثاني';
-    const regret = document.getElementById('regretSel').value;
 
-    let sumA = 0, sumB = 0, maxPossible = 0;
+    let sumA = 0, sumB = 0, maxPossible = 0, hasEmptyName = false;
+    const savedCriteria = [];
+    const impactsA = [], impactsB = [];
+
     document.querySelectorAll('.crit-row').forEach(row => {
       const nameInput = row.querySelector('.c-name');
       if (!nameInput) return;
+      const cName = nameInput.value.trim();
       const w = clamp10(row.querySelector('.c-w').value);
       const a = clamp10(row.querySelector('.c-a').value);
       const b = clamp10(row.querySelector('.c-b').value);
-      sumA += w * a;
-      sumB += w * b;
+      row.querySelector('.c-w').value = w;
+      row.querySelector('.c-a').value = a;
+      row.querySelector('.c-b').value = b;
+
+      if (!cName) {
+        hasEmptyName = true;
+        return;
+      }
+      savedCriteria.push([cName, w, a, b]);
+      const scoreA = w * a;
+      const scoreB = w * b;
+      sumA += scoreA;
+      sumB += scoreB;
       maxPossible += w * 10;
+      if (scoreA > scoreB) impactsA.push({ name: cName, diff: scoreA - scoreB });
+      if (scoreB > scoreA) impactsB.push({ name: cName, diff: scoreB - scoreA });
     });
 
-    if (regret === 'a') sumA += maxPossible * 0.06;
-    if (regret === 'b') sumB += maxPossible * 0.06;
+    document.getElementById('emptyCritWarn').style.display = hasEmptyName ? 'block' : 'none';
+
+    if (regretValue === 'a') sumA += maxPossible * 0.06;
+    if (regretValue === 'b') sumB += maxPossible * 0.06;
 
     const total = Math.max(1, sumA + sumB);
     const pctA = Math.round((sumA / total) * 100);
     const pctB = 100 - pctA;
-    const winner = pctA >= pctB ? optA : optB;
+    const isA = pctA >= pctB;
+    const winner = isA ? optA : optB;
     const winPct = Math.max(pctA, pctB);
+    const gap = Math.abs(pctA - pctB);
+
+    const topFactors = (isA ? impactsA : impactsB)
+      .sort((x, y) => y.diff - x.diff)
+      .slice(0, 2)
+      .map(x => x.name);
+
+    const reasonText = topFactors.length
+      ? `تفوّق <b>${winner}</b> بشكل أساسي بسبب: <b>${topFactors.join(' و ')}</b>.`
+      : `النتيجة متوازنة عبر معظم المعايير المحددة.`;
+    const gapText = gap <= 4
+      ? `⚖️ النتيجة متقاربة جداً (فارق ${gap}%)، راجع شعورك الشخصي قبل الحسم.`
+      : `📊 فارق الأرجحية لصالح الاختيار الفائز: <b>${gap}%</b>.`;
 
     document.getElementById('resultArea').innerHTML = `
       <div class="result-box">
-        <div style="display:flex;justify-content:space-between;align-items:center;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
           <strong>الترجيح الأرجح: ${winner}</strong>
           <span class="pill">${winPct}% أرجحية</span>
         </div>
@@ -414,19 +656,29 @@
         <div class="score-bar"><div class="score-fill" style="width:${pctA}%;background:var(--primary);"></div></div>
         <div style="font-size:13px;">${optB} (${pctB}%)</div>
         <div class="score-bar"><div class="score-fill" style="width:${pctB}%;background:var(--accent);"></div></div>
+        <div class="reason-box">
+          <div>💡 ${reasonText}</div>
+          <div style="margin-top:4px;color:var(--muted);">${gapText}</div>
+        </div>
       </div>
     `;
 
     logs.unshift({
       id: Date.now(),
       title,
+      optA,
+      optB,
+      regret: regretValue,
+      criteria: savedCriteria,
       winner,
       winPct,
+      rating: '',
       date: new Date().toLocaleDateString('ar-IQ')
     });
     storage.set('qarar_logs', logs);
   };
 
+  // History Logs with Reopen, Delete & Rating
   function renderLogs() {
     const el = document.getElementById('historyList');
     el.innerHTML = logs.length ? '' : '<div class="card" style="text-align:center;color:var(--muted);">لم تحفظ أي قرارات بعد.</div>';
@@ -438,8 +690,48 @@
           <strong>${item.title}</strong>
           <span class="pill">${item.winPct}%</span>
         </div>
-        <div style="font-size:13px;color:var(--muted);">الاختيار الأرجح: <b style="color:var(--text);">${item.winner}</b> • ${item.date}</div>
+        <div style="font-size:13px;color:var(--muted);">
+          الاختيار الأرجح: <b style="color:var(--text);">${item.winner}</b> • ${item.date}
+        </div>
+        <div class="rate-row">
+          <button class="rate-btn ${item.rating === 'good' ? 'active' : ''}" data-rate="good">👍 موفق</button>
+          <button class="rate-btn ${item.rating === 'ok' ? 'active' : ''}" data-rate="ok">👌 متوسط</button>
+          <button class="rate-btn ${item.rating === 'bad' ? 'active' : ''}" data-rate="bad">👎 غير موفق</button>
+        </div>
+        <div class="log-actions">
+          <button class="log-act-btn" data-reopen>🔄 إعادة فتح</button>
+          <button class="log-act-btn del" data-del>🗑️ حذف</button>
+        </div>
       `;
+
+      div.querySelectorAll('.rate-btn').forEach(rb => {
+        rb.onclick = () => {
+          item.rating = item.rating === rb.dataset.rate ? '' : rb.dataset.rate;
+          storage.set('qarar_logs', logs);
+          renderLogs();
+        };
+      });
+
+      div.querySelector('[data-reopen]').onclick = () => {
+        document.getElementById('decTitle').value = item.title;
+        document.getElementById('optA').value = item.optA || 'الخيار الأول';
+        document.getElementById('optB').value = item.optB || 'الخيار الثاني';
+        regretValue = item.regret || 'none';
+        syncRegretLabels();
+        if (item.criteria && item.criteria.length) {
+          container.innerHTML = '';
+          item.criteria.forEach(c => addCriterion(c[0], c[1], c[2], c[3]));
+        }
+        document.getElementById('resultArea').innerHTML = '';
+        switchTab('view-decide');
+      };
+
+      div.querySelector('[data-del]').onclick = () => {
+        logs = logs.filter(x => x.id !== item.id);
+        storage.set('qarar_logs', logs);
+        renderLogs();
+      };
+
       el.appendChild(div);
     });
   }
